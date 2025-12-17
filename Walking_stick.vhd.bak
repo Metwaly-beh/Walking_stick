@@ -1,0 +1,67 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+use IEEE.STD_LOGIC_UNSIGNED.ALL;
+
+
+ENTITY walkingstick IS
+PORT (
+touchsensor: IN Std_logic;
+buzzer:OUT std_logic;
+irsensor: IN Std_logic;
+motor:OUT std_logic;
+switch:IN std_logic;
+status_led     : out STD_LOGIC;
+warning_led : out STD_LOGIC;
+drop_led : out STD_LOGIC;
+
+);
+
+END walkingstick
+
+
+Architecture arch of walkingstick IS
+SIGNAL buzzer-state: std_logic:='1';
+		 motor-state: std_logic:='1';	
+		 sensor-state: std_logic;
+		 ir-state: std_logic;
+		 
+		 
+		 BEGIN
+		 sensor_state <= touchsensor;
+		 ir_state<=irsensor;
+		 Process(ir_state,switch)
+		 Begin
+		 
+		 IF switch ='1' then
+		 
+				IF sensor_state= '1'then
+						buzzer_state='0';
+						
+						
+				ELSE buzzer_state='1';
+				
+		End IF;
+		
+		
+		
+		
+		IF ir_state='1' then
+		motor_state<='0'
+		
+		Else motor_state='1'
+		end if;
+		
+		
+		else
+			motor_state='0'
+			buzzer_state='0'
+			end if
+			end process;
+			
+			
+		buzzer<=buzzer_state;
+		motor=<=motor_state;
+		
+	END arch 
+		 
